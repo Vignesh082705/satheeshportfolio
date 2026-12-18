@@ -58,10 +58,10 @@ function About() {
         transition={{ duration: 0.8, delay: 0.3 }}
       >
         <img 
-          src={profileImg} 
-          alt="Profile" 
-          className="w-72 h-72 sm:w-96 sm:h-96 rounded-lg border-4 border-cyan-400 shadow-lg z-40"
-        />
+  src={profileImg} 
+  alt="Profile" 
+  className="w-72 h-80 sm:w-96 sm:h-[420px] object-cover object-top rounded-lg border-4 border-cyan-400 shadow-lg z-40"
+/>
       </motion.div>
 
       {/* Right Section - About Details */}
@@ -73,7 +73,7 @@ function About() {
         transition={{ duration: 0.8 }}
       >
         <h2 className="text-3xl sm:text-4xl font-bold text-cyan-400">About Me</h2>
-        <h3 className="text-2xl sm:text-3xl mt-2 font-semibold">I'm Vignesh</h3>
+        <h3 className="text-2xl sm:text-3xl mt-2 font-semibold">I'm Sathish</h3>
         <p className="max-w-lg mt-4  text-gray-400 sm:text-lg">
           A results-driven <span className="text-cyan-400 font-semibold">Web Developer </span> with a passion for creating dynamic and user-friendly applications. My expertise lies in  
           <code className="text-cyan-300 bg-gray-800 px-1 rounded">&lt;React.js&gt;</code> and  

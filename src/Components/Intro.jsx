@@ -3,11 +3,11 @@ import profileImg from "../assets/photo.jpg";
 import { FaWhatsapp, FaInstagram, FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa"; 
 
 const socialLinks = [
-  { icon: FaWhatsapp, link: "https://wa.me/916374193085" },
+  { icon: FaWhatsapp, link: "https://wa.me/919940702871" },
   { icon: FaInstagram, link: "https://www.instagram.com/v.i.g.n.e.s.h_x?igsh=MTBkZHM1dDE0Mmtocw==" },
   { icon: FaLinkedin, link: "https://www.linkedin.com/in/vignesh-v-3481b328a" },
   { icon: FaGithub, link: "https://github.com/Vignesh082705" },
-  { icon: FaEnvelope, link: "mailto:vigneshvicky3663@gmail.com" }
+  { icon: FaEnvelope, link: "mailto:satheeshrajkumar7@gmail.com" }
 ];
 
 const socialContainer = {
@@ -84,7 +84,7 @@ function Intro() {
       transition={{ duration: 0.8 }}
     >
       <h2 className="text-3xl sm:text-4xl font-bold">Hello, It's Me</h2>
-      <h1 className="text-4xl sm:text-5xl font-bold text-cyan-400 mt-2">Vignesh</h1>
+      <h1 className="text-4xl sm:text-5xl font-bold text-cyan-400 mt-2">Sathish</h1>
       <h3 className="text-2xl sm:text-3xl mt-2">
         And I'm a <span className="text-cyan-400">Web Application Developer</span>
       </h3>
@@ -97,7 +97,7 @@ function Intro() {
       
       {/* Buttons */}
       <div className="flex space-x-4 mt-6">
-        <a href="https://drive.google.com/file/d/132ukExiwsPSo4L1U0TjRQ2bwg7HmSyrg/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <a href="https://drive.google.com/file/d/1sVpBV_3kwYFuQoe7P_iYbLYdzLaesr_l/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
           <button className="bg-cyan-400 text-gray-900 px-6 py-3 rounded-lg font-semibold shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300">
             Download CV
           </button>
@@ -112,19 +112,19 @@ function Intro() {
   </motion.div>
 
       {/* Right Section - Profile Image */}
-      <motion.div 
-        className="lg:w-1/2 flex justify-center mt-10 lg:mt-0 z-40"
-        initial={{ opacity: 0, x: 50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false, amount: 0.5 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-      >
-        <img 
-          src={profileImg} 
-          alt="Profile" 
-          className="w-72 h-72 sm:w-96 sm:h-96 rounded-full border-4 border-cyan-400 shadow-lg"
-        />
-      </motion.div>
+     <motion.div 
+  className="lg:w-1/2 flex justify-center mt-10 lg:mt-0 z-40"
+  initial={{ opacity: 0, x: 50 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: false, amount: 0.5 }}
+  transition={{ duration: 0.8, delay: 0.3 }}
+>
+  <img 
+  src={profileImg} 
+  alt="Profile" 
+  className="w-72 h-72 sm:w-96 sm:h-96 rounded-full object-cover object-top border-4 border-cyan-400 shadow-lg"
+/>
+</motion.div>
     </section>
   );
 }

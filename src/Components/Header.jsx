@@ -36,7 +36,7 @@ export default function Header() {
     <header className="bg-gray-900 text-white fixed w-full top-0 left-0 z-50 shadow-md">
       <div className="max-w-6xl mx-auto flex justify-between items-center py-4 md:px-0 px-6">
         <h1 className="text-4xl font-bold text-cyan-400 cursor-pointer">
-          Vignesh
+          Sathish
         </h1>
         <nav className="hidden lg:flex space-x-8 ml-auto">
           {sections.map((item) => (
