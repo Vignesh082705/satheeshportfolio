@@ -7,6 +7,7 @@ const sections = [
   "experience",
   "skills",
   "services",
+  "works",
   "contact",
 ];
 

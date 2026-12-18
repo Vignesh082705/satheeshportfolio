@@ -6,6 +6,7 @@ import Contact from './Components/Contact';
 import Footer from './Components/Footer';
 import Experience from './Components/Experience';
 import Skills from './Components/Skills';
+import MyWorks from "./Components/MyWorks";
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
       <Experience/>
       <Skills/>
       <Services/>
+      <MyWorks />
       <Contact/>
       <Footer />
   </div>
