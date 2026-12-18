@@ -1,6 +1,14 @@
+
 import { useEffect, useState } from "react";
 
-const sections = ["home", "about", "services", "projects", "contact"];
+const sections = [
+  "home",
+  "about",
+  "experience",
+  "skills",
+  "services",
+  "contact",
+];
 
 export default function Header() {
   const [activeSection, setActiveSection] = useState("home");
@@ -15,11 +23,11 @@ export default function Header() {
           }
         });
       },
-      { threshold: 0.6 }
+      { threshold: 0.4 }
     );
 
-    sections.forEach((section) => {
-      const element = document.getElementById(section);
+    sections.forEach((id) => {
+      const element = document.getElementById(id);
       if (element) observer.observe(element);
     });
 
@@ -27,57 +35,65 @@ export default function Header() {
   }, []);
 
   const handleNavClick = (id) => {
-    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+    });
     setActiveSection(id);
     setMenuOpen(false);
   };
 
   return (
-    <header className="bg-gray-900 text-white fixed w-full top-0 left-0 z-50 shadow-md">
-      <div className="max-w-6xl mx-auto flex justify-between items-center py-4 md:px-0 px-6">
-        <h1 className="text-4xl font-bold text-cyan-400 cursor-pointer">
-          Sathish
+    <header className="fixed top-0 left-0 w-full z-50 bg-[#24140d]/95 backdrop-blur-md text-white shadow-lg border-b border-amber-700/30">
+      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+        <h1
+          onClick={() => handleNavClick("home")}
+          className="text-2xl sm:text-3xl font-bold text-amber-400 cursor-pointer tracking-wide"
+        >
+          R. SATHISH<span className="text-white"></span>
         </h1>
-        <nav className="hidden lg:flex space-x-8 ml-auto">
+
+        <nav className="hidden lg:flex gap-2">
           {sections.map((item) => (
-            <a
+            <button
               key={item}
-              href={`#${item}`}
-              className={`relative px-4 py-2 transition duration-300 rounded-md ${
-                activeSection === item ? "bg-cyan-400 text-gray-900" : "hover:bg-cyan-400 hover:text-gray-900"
-              }`}
               onClick={() => handleNavClick(item)}
+              className={`px-4 py-2 rounded-md capitalize transition-all duration-300 ${
+                activeSection === item
+                  ? "bg-amber-400 text-[#24140d] font-semibold"
+                  : "hover:text-amber-400"
+              }`}
             >
-              {item.charAt(0).toUpperCase() + item.slice(1)}
-            </a>
+              {item}
+            </button>
           ))}
         </nav>
 
-        <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden focus:outline-none z-50">
-          <div className="flex flex-col gap-1">
-            <span className={`block h-0.5 w-7 bg-white transition-transform duration-300 ${menuOpen ? "rotate-45 translate-y-1.5" : ""}`}></span>
-            <span className={`block h-0.5 w-7 bg-white transition-opacity duration-300 ${menuOpen ? "opacity-0" : ""}`}></span>
-            <span className={`block h-0.5 w-7 bg-white transition-transform duration-300 ${menuOpen ? "-rotate-45 -translate-y-1.5" : ""}`}></span>
-          </div>
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="lg:hidden text-amber-400 text-3xl"
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? "×" : "☰"}
         </button>
       </div>
 
-      <div className={`lg:hidden absolute top-16 left-0 w-full bg-gray-800 transition-all duration-300 ${menuOpen ? "block" : "hidden"}`}>
-        <nav className="flex flex-col text-center items-center py-4 space-y-4">
+      {menuOpen && (
+        <nav className="lg:hidden flex flex-col items-center py-4 gap-3 bg-[#302016]">
           {sections.map((item) => (
-            <a
+            <button
               key={item}
-              href={`#${item}`}
-              className={`transition duration-300 py-2 px-4 rounded-md ${
-                activeSection === item ? "bg-cyan-400 text-gray-900" : "hover:bg-cyan-400 hover:text-gray-900"
-              }`}
               onClick={() => handleNavClick(item)}
+              className={`capitalize py-2 ${
+                activeSection === item
+                  ? "text-amber-400 font-bold"
+                  : "text-white"
+              }`}
             >
-              {item.charAt(0).toUpperCase() + item.slice(1)}
-            </a>
+              {item}
+            </button>
           ))}
         </nav>
-      </div>
+      )}
     </header>
   );
 }

@@ -1,130 +1,123 @@
-import { motion } from "framer-motion"; 
-import profileImg from "../assets/photo.jpg"; 
-import { FaWhatsapp, FaInstagram, FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa"; 
 
-const socialLinks = [
-  { icon: FaWhatsapp, link: "https://wa.me/919940702871" },
-  { icon: FaInstagram, link: "https://www.instagram.com/v.i.g.n.e.s.h_x?igsh=MTBkZHM1dDE0Mmtocw==" },
-  { icon: FaLinkedin, link: "https://www.linkedin.com/in/vignesh-v-3481b328a" },
-  { icon: FaGithub, link: "https://github.com/Vignesh082705" },
-  { icon: FaEnvelope, link: "mailto:satheeshrajkumar7@gmail.com" }
-];
-
-const socialContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.3, // Icons appear one by one
-    },
-  },
-};
-
-const socialItem = {
-  hidden: { opacity: 0, y: -20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 3 } }
-};
-
-const gradientBorder = {
-  initial: { background: "linear-gradient(45deg, #06b6d4, #3b82f6)" },
-  animate: {
-    background: [
-      "linear-gradient(45deg, #06b6d4, #3b82f6)",
-      "linear-gradient(45deg, #f43f5e, #f97316)",
-      "linear-gradient(45deg, #a855f7, #6366f1)",
-      "linear-gradient(45deg, #22c55e, #84cc16)"
-    ],
-    transition: { duration: 5, repeat: Infinity, repeatType: "mirror" }
-  }
-};
+import { motion } from "framer-motion";
+import profileImg from "../assets/photo.jpg";
+import {
+  FaWhatsapp,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaArrowDown,
+} from "react-icons/fa";
 
 function Intro() {
   return (
-    <section id="home" className="relative flex flex-col-reverse lg:flex-row items-center justify-between min-h-screen bg-gray-900 text-white px-6 lg:px-15 py-20 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/50 to-gray-900 opacity-30 blur-2xl pointer-events-none"></div>
-
-      <motion.div className="flex flex-col items-center lg:items-start lg:flex-row lg:w-1/2 space-y-6 lg:space-y-0">
-      {/* Social Icons with staggered motion */}
-      <motion.div 
-          className="flex lg:flex-col flex-row gap-8 lg:gap-8 lg:mt-22 mt-10"
-          variants={socialContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false, amount: 0.5 }}
-        >
-          {socialLinks.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <motion.a
-                key={index}
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                variants={socialItem}
-                whileHover={{ scale: 1.1 }}
-                className="relative w-12 h-12 flex items-center justify-center rounded-full shadow-lg transition-all duration-300 p-2 text-white shadow-cyan-300"
-              >
-                <motion.div
-                  variants={gradientBorder}
-                  initial="initial"
-                  animate="animate"
-                  className="absolute inset-0 rounded-full border-2 p-[2px]"
-                ></motion.div>
-                <Icon className="text-2xl relative z-10" />
-              </motion.a>
-            );
-          })}
-        </motion.div>
-    {/* Text Content */}
-    <motion.div 
-      className="text-left mt-10 pl-6 lg:pl-15" 
-      initial={{ opacity: 0, x: -50 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: false, amount: 0.5 }}
-      transition={{ duration: 0.8 }}
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center bg-[#24140d] text-white px-6 lg:px-20 pt-28 pb-16 overflow-hidden"
     >
-      <h2 className="text-3xl sm:text-4xl font-bold">Hello, It's Me</h2>
-      <h1 className="text-4xl sm:text-5xl font-bold text-cyan-400 mt-2">Sathish</h1>
-      <h3 className="text-2xl sm:text-3xl mt-2">
-        And I'm a <span className="text-cyan-400">Web Application Developer</span>
-      </h3>
-      <p className="max-w-lg mt-4 text-gray-400 sm:text-lg">
-        A passionate developer who loves building interactive, scalable, and efficient web applications.  
-        With expertise in <code className="text-cyan-300 bg-gray-800 px-1 rounded">&lt;React.js&gt;</code> and  
-        <code className="text-cyan-300 bg-gray-800 px-1 rounded"> Tailwind CSS </code>, I specialize in crafting seamless user experiences and functional web solutions.  
-        Constantly learning and evolving, I thrive on bringing creative ideas to life through code.
-      </p>
-      
-      {/* Buttons */}
-      <div className="flex space-x-4 mt-6">
-        <a href="https://drive.google.com/file/d/1sVpBV_3kwYFuQoe7P_iYbLYdzLaesr_l/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <button className="bg-cyan-400 text-gray-900 px-6 py-3 rounded-lg font-semibold shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300">
-            Download CV
-          </button>
-        </a>
-        <a href="#contact">
-          <button className="border border-cyan-400 text-cyan-400 px-6 py-3 rounded-lg font-semibold hover:bg-cyan-400 hover:text-gray-900 transition-all duration-300">
-            Contact Me
-          </button>
-        </a>
-      </div>
-    </motion.div>
-  </motion.div>
+      <div className="absolute right-0 top-0 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl" />
+      <div className="absolute left-0 bottom-0 w-80 h-80 bg-orange-800/10 rounded-full blur-3xl" />
 
-      {/* Right Section - Profile Image */}
-     <motion.div 
-  className="lg:w-1/2 flex justify-center mt-10 lg:mt-0 z-40"
-  initial={{ opacity: 0, x: 50 }}
-  whileInView={{ opacity: 1, x: 0 }}
-  viewport={{ once: false, amount: 0.5 }}
-  transition={{ duration: 0.8, delay: 0.3 }}
->
-  <img 
-  src={profileImg} 
-  alt="Profile" 
-  className="w-72 h-72 sm:w-96 sm:h-96 rounded-full object-cover object-top border-4 border-cyan-400 shadow-lg"
-/>
-</motion.div>
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-14 items-center relative z-10">
+
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="order-2 lg:order-1"
+        >
+          <p className="text-amber-400 font-semibold tracking-[4px] uppercase mb-5">
+            Professional Craftsmanship
+          </p>
+
+          <h2 className="text-3xl sm:text-4xl text-gray-200">
+            Hello, I'm
+          </h2>
+
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mt-3 text-amber-400">
+            R. Sathish
+          </h1>
+
+          <h3 className="text-2xl sm:text-3xl font-semibold mt-5">
+            Finishing Carpenter
+          </h3>
+
+          <div className="flex items-center gap-3 mt-5">
+            <span className="h-[2px] w-12 bg-amber-400" />
+            <p className="text-amber-300 font-semibold tracking-wider">
+              18 YEARS OF EXPERIENCE
+            </p>
+          </div>
+
+          <p className="text-gray-300 text-lg leading-relaxed mt-7 max-w-xl">
+            Experienced finishing carpenter specializing in
+            residential and commercial carpentry, custom furniture,
+            interior woodwork, kitchen cabinets and wardrobe
+            installations. Committed to precision, quality and
+            professional workmanship.
+          </p>
+
+          <div className="flex items-center gap-2 text-gray-400 mt-6">
+            <FaMapMarkerAlt className="text-amber-400" />
+            Karaikal, Puducherry, India
+          </div>
+
+          <div className="flex flex-wrap gap-4 mt-8">
+  <a
+    href="#contact"
+    className="px-7 py-3 bg-amber-500 text-[#24140d] rounded-md font-bold hover:bg-amber-400 transition-all hover:-translate-y-1"
+  >
+    Hire Me
+  </a>
+
+  <a
+    href="https://wa.me/919940702871"
+    target="_blank"
+    rel="noreferrer"
+    className="px-7 py-3 border border-amber-400 text-amber-400 rounded-md font-semibold hover:bg-amber-400 hover:text-[#24140d] transition-all"
+  >
+    <FaWhatsapp className="inline mr-2" />
+    WhatsApp
+  </a>
+
+  <a
+    href="mailto:satheeshrajkumar7@gmail.com"
+    className="px-7 py-3 border border-amber-400 text-amber-400 rounded-md font-semibold hover:bg-amber-400 hover:text-[#24140d] transition-all"
+  >
+    <FaEnvelope className="inline mr-2" />
+    Email Me
+  </a>
+</div>
+        </motion.div>
+
+        <motion.div
+          className="order-1 lg:order-2 flex justify-center"
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.9, delay: 0.2 }}
+        >
+          <div className="relative p-3 border border-amber-500/50 rounded-2xl">
+            <div className="absolute -top-5 -right-5 w-28 h-28 border-t-4 border-r-4 border-amber-400 rounded-tr-2xl" />
+
+            <img
+              src={profileImg}
+              alt="R Sathish - Finishing Carpenter"
+              className="w-72 h-80 sm:w-[400px] sm:h-[480px] object-cover object-top rounded-xl shadow-2xl"
+            />
+
+            <div className="absolute -bottom-6 -left-6 bg-[#382318] border border-amber-500/50 px-6 py-4 rounded-lg shadow-xl">
+              <p className="text-3xl font-bold text-amber-400">18+</p>
+              <p className="text-sm text-gray-300">Years Experience</p>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      <a
+        href="#about"
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 text-amber-400 animate-bounce"
+      >
+        <FaArrowDown size={22} />
+      </a>
     </section>
   );
 }

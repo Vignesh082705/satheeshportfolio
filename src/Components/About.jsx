@@ -1,141 +1,140 @@
-import { useState,useEffect } from "react"; 
-import { motion } from "framer-motion"; 
-import profileImg from "../assets/photo.jpg";
 
-  const randomCodeChar = () => {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    return chars[Math.floor(Math.random() * chars.length)];
-  };
-  
-  const MatrixBackground = () => {
-    const [matrix, setMatrix] = useState(Array(100).fill(""));
-  
-    useEffect(() => {
-      const interval = setInterval(() => {
-        setMatrix((prev) => prev.map(() => randomCodeChar()));
-      }, 100);
-      return () => clearInterval(interval);
-    }, []);
-  
-    return (
-      <div className="absolute inset-0 overflow-hidden bg-gray-900 opacity-60">
-        {matrix.map((char, index) => (
-          <span
-            key={index}
-            className="absolute text-cyan-300 opacity-50 text-xs md:text-sm lg:text-lg"
-            style={{
-              left: `${(index % 10) * 11}%`,
-              top: `${Math.floor(index / 12) * 6}%`,
-              animation: `fall ${Math.random() * 5 + 2}s linear infinite`,
-            }}
-          >
-            {char}
-          </span>
-        ))}
-        <style>{`
-          @keyframes fall {
-            0% { transform: translateY(-100%); opacity: 0; }
-            50% { opacity: 1; }
-            100% { transform: translateY(100vh); opacity: 0; }
-          }
-        `}</style>
-      </div>
-    );
-  };
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FaAward,
+  FaCheckCircle,
+  FaTimes,
+} from "react-icons/fa";
 
 function About() {
-  const [isOpen, setIsOpen] = useState(false); 
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <section id="about" className="min-h-screen relative flex flex-col lg:flex-row items-center justify-between bg-gray-900 text-white px-6 lg:px-10 py-35 overflow-hidden gap-x-20">
-      <MatrixBackground />
-      {/* Left Section - Profile Image */}
-      <motion.div 
-        className="lg:w-1/2 flex justify-center mt-10 lg:mt-0 mb-10"
-        initial={{ opacity: 0, x: 50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false, amount: 0.3 }} 
-        transition={{ duration: 0.8, delay: 0.3 }}
-      >
-        <img 
-  src={profileImg} 
-  alt="Profile" 
-  className="w-72 h-80 sm:w-96 sm:h-[420px] object-cover object-top rounded-lg border-4 border-cyan-400 shadow-lg z-40"
-/>
-      </motion.div>
-
-      {/* Right Section - About Details */}
-      <motion.div 
-        className="lg:w-1/2 text-left pl-7 z-40"
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false, amount: 0.3 }}
-        transition={{ duration: 0.8 }}
-      >
-        <h2 className="text-3xl sm:text-4xl font-bold text-cyan-400">About Me</h2>
-        <h3 className="text-2xl sm:text-3xl mt-2 font-semibold">I'm Sathish</h3>
-        <p className="max-w-lg mt-4  text-gray-400 sm:text-lg">
-          A results-driven <span className="text-cyan-400 font-semibold">Web Developer </span> with a passion for creating dynamic and user-friendly applications. My expertise lies in  
-          <code className="text-cyan-300 bg-gray-800 px-1 rounded">&lt;React.js&gt;</code> and  
-          <code className="text-cyan-300 bg-gray-800 px-1 rounded">&lt;Tailwind CSS&gt;</code>, allowing me to build  
-          sleek, responsive, and high-performance websites. I enjoy solving complex problems through  
-          clean and efficient code, always striving to enhance user experiences.
-        </p>
-        {/* Read More Button */}
-        <button 
-          onClick={() => setIsOpen(true)} 
-          className="bg-cyan-400 text-gray-900 px-6 py-3 rounded-lg font-semibold shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 mt-6"
-        >
-          Read More
-        </button>
-      </motion.div>
-
-      {/* Pop-up Modal */}
-      {isOpen && (
-  <div className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50">
-    <motion.div 
-      className="relative bg-gray-800 text-white p-6 rounded-lg max-w-lg shadow-lg max-h-[600px] overflow-y-auto custom-scrollbar"
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.3 }}
+    <section
+      id="about"
+      className="relative bg-[#f6efe4] text-[#302016] px-6 py-24 lg:px-20"
     >
-      {/* Sticky Header with Title & Close Button */}
-      <div className="sticky -top-7 left-0 right-0 bg-gray-800 px-4 py-2 mb-5 flex justify-between items-center z-10 border-b border-gray-700">
-        <h2 className="text-2xl font-bold text-cyan-400">More About Me</h2>
-        <button 
-          onClick={() => setIsOpen(false)}
-          className="text-gray-400 hover:text-white transition-all duration-300 text-5xl"
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
         >
-          &times;
-        </button>
+          <p className="text-amber-700 font-bold tracking-[3px] uppercase">
+            About Me
+          </p>
+
+          <h2 className="text-4xl sm:text-5xl font-bold mt-4 leading-tight">
+            Crafting Quality.
+            <span className="text-amber-700 block">
+              Building Better Spaces.
+            </span>
+          </h2>
+
+          <p className="text-gray-600 text-lg leading-relaxed mt-7">
+            I am an experienced and skilled Finishing Carpenter
+            with 18 years of experience in residential and
+            commercial carpentry work. I specialize in furniture
+            manufacturing, interior finishing, cabinet installation,
+            door and window fitting, and custom woodwork.
+          </p>
+
+          <p className="text-gray-600 text-lg leading-relaxed mt-4">
+            My approach focuses on understanding customer
+            requirements, accurate measurements, quality materials
+            and detailed finishing to deliver reliable results.
+          </p>
+
+          <button
+            onClick={() => setIsOpen(true)}
+            className="mt-8 px-7 py-3 bg-[#382318] text-amber-400 font-semibold rounded-md hover:bg-amber-700 hover:text-white transition"
+          >
+            Read More
+          </button>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="grid grid-cols-2 gap-5"
+        >
+          {[
+            ["18+", "Years Experience"],
+            ["2", "Work Locations"],
+            ["100%", "Quality Focus"],
+            ["11+", "Core Skills"],
+          ].map(([number, label]) => (
+            <div
+              key={label}
+              className="bg-white p-7 rounded-xl shadow-md border-b-4 border-amber-600 text-center"
+            >
+              <h3 className="text-4xl font-bold text-amber-700">
+                {number}
+              </h3>
+              <p className="text-gray-600 mt-2 font-medium">
+                {label}
+              </p>
+            </div>
+          ))}
+        </motion.div>
       </div>
 
-      {/* Content Section */}
-      <div className="mt-2">
-        <p className="indent-10 text-justify tracking-wide max-w-lg mt-4 text-gray-400 sm:text-lg">
-          A passionate <span className="text-cyan-400 font-semibold">Web Application Developer&nbsp;</span>  
-          with expertise in building interactive, responsive, and high-performance applications.  
-          I specialize in <code className="text-cyan-300 bg-gray-800 px-1 rounded">React.js</code> and  
-          <code className="text-cyan-300 bg-gray-800 px-1 rounded"> Tailwind CSS</code> to craft sleek, user-friendly UI's.
-        </p>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-5"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsOpen(false)}
+          >
+            <motion.div
+              className="relative max-w-2xl w-full max-h-[85vh] overflow-y-auto bg-[#f6efe4] p-8 rounded-xl"
+              initial={{ scale: 0.8, y: 30 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.8 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setIsOpen(false)}
+                className="absolute right-5 top-5 text-amber-800"
+                aria-label="Close"
+              >
+                <FaTimes size={24} />
+              </button>
 
-        <p className="indent-10 text-justify tracking-wide max-w-lg mt-2 text-gray-400 sm:text-lg">
-          Proficient in <code className="text-cyan-300 bg-gray-800 px-1 rounded">HTML, CSS, JavaScript</code> and programming languages like 
-          <code className="text-cyan-300 bg-gray-800 px-1 rounded">C, C++, Python, and Java,</code>  
-          I enjoy solving complex problems and optimizing user experiences. My expertise extends to UI/UX design.  
-        </p>
+              <h2 className="text-3xl font-bold text-amber-800 mb-6">
+                More About Me
+              </h2>
 
-        <p className="indent-10 text-justify tracking-wide max-w-lg mt-2 text-gray-400 sm:text-lg">
-          I have actively participated in UI/UX design contests and contributed to projects like <code className="text-cyan-300 bg-gray-800 px-1 font-semibold rounded">PREPWIZDOM</code>,  
-          a platform designed to enhance programming skills through structured learning and online assessments.  
-          Constantly learning and evolving, I strive to push the boundaries of web development.
-        </p>
-      </div>
-    </motion.div>
-  </div>
-)}
+              {[
+                "Experienced in residential and commercial carpentry, furniture manufacturing and interior finishing.",
+                "Skilled in cutting, shaping, assembling, polishing and installing wooden furniture and fixtures.",
+                "Able to interpret customer requirements, prepare accurate layouts and estimate materials.",
+                "Experienced in supervising workshop activities and coordinating carpenters and helpers.",
+                "Committed to workplace safety, quality standards, timely delivery and customer satisfaction.",
+              ].map((item, index) => (
+                <p key={index} className="flex gap-3 mb-5 text-gray-700 leading-relaxed">
+                  <FaCheckCircle className="text-amber-700 mt-1 shrink-0" />
+                  {item}
+                </p>
+              ))}
+
+              <div className="flex gap-3 items-center mt-6 text-amber-800">
+                <FaAward size={28} />
+                <span className="font-bold">18 Years of Professional Experience</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
 
-export default About; 
+export default About;
