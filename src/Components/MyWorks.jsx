@@ -16,17 +16,29 @@ import work6 from "../assets/works/work6.png";
 import work7 from "../assets/works/work7.png";
 import work8 from "../assets/works/work8.png";
 import work9 from "../assets/works/work9.png";
+import work10 from "../assets/works/work10.png";
+import work11 from "../assets/works/work11.png";
+import work12 from "../assets/works/work12.png";
+import work13 from "../assets/works/work13.png";
+import work14 from "../assets/works/work14.png";
+import work15 from "../assets/works/work15.png";
 
 const projects = [
-  { image: work1, title: "TV Unit Design", category: "TV Unit Work" },
-  { image: work2, title: "Modular Kitchen", category: "Kitchen Work" },
-  { image: work3, title: "Wooden Partition", category: "Partition Work" },
-  { image: work4, title: "Display Shelves", category: "Cabinet Work" },
-  { image: work5, title: "Modern Wardrobe", category: "Wardrobe Work" },
-  { image: work6, title: "Premium TV Unit", category: "Interior Work" },
-  { image: work7, title: "Modular Kitchen", category: "Kitchen Interior" },
-  { image: work8, title: "Decorative Wooden Door", category: "Door Work" },
-  { image: work9, title: "Modern Wardrobe", category: "Wardrobe Work" },
+  { image: work1, title: "Modern TV Unit", category: "TV Unit Work" },
+  { image: work2, title: "Pink Modular Kitchen", category: "Kitchen Work" },
+  { image: work3, title: "Classic TV Unit", category: "TV Unit Work" },
+  { image: work4, title: "White Storage Cabinet", category: "Cabinet Work" },
+  { image: work5, title: "Luxury Bedroom Wardrobe", category: "Wardrobe Work" },
+  { image: work6, title: "Premium TV Wall Unit", category: "TV Unit Work" },
+  { image: work7, title: "Modern Wash Basin Vanity", category: "Vanity Work" },
+  { image: work8, title: "Decorative Wooden Wardrobe", category: "Wooden Work" },
+  { image: work9, title: "Modern Grey Wardrobe", category: "Wardrobe Work" },
+  { image: work10, title: "Blue Modular Kitchen", category: "Kitchen Work" },
+  { image: work11, title: "Designer Dressing Unit", category: "Dressing Unit" },
+  { image: work12, title: "Wooden Slat TV Unit", category: "TV Unit Work" },
+  { image: work13, title: "L-Shaped Modular Kitchen", category: "Kitchen Work" },
+  { image: work14, title: "Contemporary Modular Kitchen", category: "Kitchen Work" },
+  { image: work15, title: "Luxury Wooden TV Unit", category: "TV Unit Work" },
 ];
 
 function MyWorks() {
