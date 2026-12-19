@@ -22,6 +22,9 @@ import work12 from "../assets/works/work12.png";
 import work13 from "../assets/works/work13.png";
 import work14 from "../assets/works/work14.png";
 import work15 from "../assets/works/work15.png";
+import work16 from "../assets/works/work16.png";
+import work17 from "../assets/works/work17.png";
+import work18 from "../assets/works/work18.png";
 
 const projects = [
   { image: work1, title: "Modern TV Unit", category: "TV Unit Work" },
@@ -39,6 +42,9 @@ const projects = [
   { image: work13, title: "L-Shaped Modular Kitchen", category: "Kitchen Work" },
   { image: work14, title: "Contemporary Modular Kitchen", category: "Kitchen Work" },
   { image: work15, title: "Luxury Wooden TV Unit", category: "TV Unit Work" },
+  { image: work16, title: "Modern Office Storage Unit", category: "Office Work" },
+  { image: work17, title: "Office Cabinet", category: "Office Work" },
+  { image: work18, title: "Office Interior", category: "Office Work" },
 ];
 
 function MyWorks() {
